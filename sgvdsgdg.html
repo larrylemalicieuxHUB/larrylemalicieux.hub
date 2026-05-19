@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  
+<head>
+  <link rel="stylesheet" href="style.css"/>
+  <meta charset="utf-8">
+  <title>Larylemalicieuxhub.com</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <body style=background:rgb(30,30,30)>
+<h1><img src="https://static.wikia.nocookie.net/lore-de-lakaka/images/c/cf/Eric-le_F%C3%A9condeur_d%27Hommes.png/revision/latest/scale-to-width-down/340?cb=20250426073034&path-prefix=fr" style="width: 12% ; border-radius: 15px"> LaryLeMalicieuxHub </h1> 
+  </body>
+<body>
+  <p></p>
+
+<a href="home.html"<span style="border: 2px solid orange ; border-radius: 10px ;padding: 5px;">chats populaire</a>
+
+  
+   <a href="chatbot.html"<span style="border: 2px solid orange ; border-radius: 10px ;padding: 5px;">Chat.ai</a>
+
+  <a href="sgvdsgdg.html"<span style="border: 2px solid orange ; border-radius: 10px ;padding: 5px;">mechagerie</a>
+  
+  <meta charset="UTF-8">
+  <title>Messagerie</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 60px auto; padding: 0 20px; }
+    #messages { min-height: 650px; max-height: 650px; overflow-y: auto; border: 3px solid orange; border-radius: 8px; padding: 12px; margin-bottom: 12px; background:rgb(30,30,30); display: flex; flex-direction: column; gap: 8px; }
+    .msg .pseudo { font-size: 15px; font-weight: bold; color:orange ; }
+    .msg .bubble { background: white; border: 1px color:black ; border-radius: 8px; padding: 8px 12px; display: inline-block; }
+    #controls { display: flex; flex-direction: column; gap: 8px; }
+    input { padding: 8px; border: 3px solid orange ; border-radius: 6px; font-size: 14px; }
+    button { padding: 8px 16px; background: orange ; color: black ; border: none; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+  
+<body>
+  <p></p>
+  <body style=background:rgb(30,30,30)>
+  <div id="messages"><p id="empty">
+  </p></div>
+  <div id="controls">
+    <input type="text" id="pseudo" placeholder="Ton pseudo" maxlength="20" />
+    <div style="display: flex; gap:1px;">
+      <input type="text" id="message" placeholder="Écris ton message…" style="flex: 1;" />
+      <button onclick="sendMsg()">Envoyer</button>
+    </div>
+  </div>
+  <script>
+    // Au chargement de la page, on récupère les messages sauvegardés
+    let messages = JSON.parse(localStorage.getItem('messages')) || [];
+    messages.forEach(m => afficherMessage(m.pseudo, m.texte));
+
+    function sendMsg() {
+      const pseudo = document.getElementById('pseudo').value.trim() || 'Anonyme';
+      const texte = document.getElementById('message').value.trim();
+      if (!texte) return;
+
+      // On ajoute le message à la liste et on sauvegarde
+      messages.push({ pseudo, texte });
+      localStorage.setItem('messages', JSON.stringify(messages));
+
+      afficherMessage(pseudo, texte);
+      document.getElementById('message').value = '';
+    }
+
+    function afficherMessage(pseudo, texte) {
+      const div = document.createElement('div');
+      div.className = 'msg';
+      div.innerHTML = `<div class="pseudo">${pseudo}</div><div class="bubble">${texte}</div>`;
+      const container = document.getElementById('messages');
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    document.getElementById('message').addEventListener('keydown', e => {
+      if (e.key === 'Enter') sendMsg();
+    });
+  </script>
+</body>
+</html>
